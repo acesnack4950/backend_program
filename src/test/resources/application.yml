@@ -1,4 +1,13 @@
 spring:
+  datasource:
+    url: jdbc:h2:mem:testdb   # 테스트 전용 메모리 DB (실제 data/testdb 파일은 건드리지 않음)
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop   # 테스트 시작 때 테이블 생성, 끝나면 삭제
+    show-sql: true
   sql:
     init:
       mode: never
